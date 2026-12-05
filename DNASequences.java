@@ -102,10 +102,10 @@ public class DNASequences {
 
 
         // generate some random text
-        /* TODO: remove this comment to test the generate method
+
         SecureRandom rand = new SecureRandom();
         String generatedText = model.generate('A', 30, rand);
         System.out.println(generatedText);
-        TODO: remove this comment to test the generate method */
+       
     }   
 }
