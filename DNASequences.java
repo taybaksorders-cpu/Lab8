@@ -54,8 +54,17 @@ public class DNASequences {
      * @return A randomly generated DNA sequence String 
      */
     private String generate(char start, int length, Random rand) {
-        /* TODO: implement this method */
-        return "";
+        String newString = ""+start;
+        char current = start;
+
+        for(int i = 0; i < length; i++){
+            Transitions<Character> curTran = this.transitions.get(current);
+            char next = curTran.generateNextState(rand);
+            newString += next;
+            current = next;
+        }
+
+        return newString;
     }
 
     /**
