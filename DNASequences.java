@@ -36,7 +36,11 @@ public class DNASequences {
      * @param sequence The DNA sequence to use for training
      */
     public void trainCounts(String sequence) {
-        /* TODO: implement this method */
+        char[] seqchars = sequence.toCharArray();
+        for (int i = 0; i < seqchars.length -1; i++){
+            Transitions<Character> current = this.transitions.get(seqchars[i]);
+            current.addTransition(seqchars[i+1]);
+        }
     }
 
     /**
@@ -51,6 +55,7 @@ public class DNASequences {
      */
     private String generate(char start, int length, Random rand) {
         /* TODO: implement this method */
+        return "";
     }
 
     /**
@@ -78,14 +83,14 @@ public class DNASequences {
      * @param args The command line arguments (unused)
      */
     public static void main(String[] args) {
-        /* TODO: remove this comment to test the trainCounts method.
+       
         // create and train a new DNA sequences object
         DNASequences model = new DNASequences();
         model.trainCounts(DNA);
 
         // print the transition probabilities
         model.printTransitions();
-        TODO: remove this comment to test the trainCounts method. */
+
 
         // generate some random text
         /* TODO: remove this comment to test the generate method
