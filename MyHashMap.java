@@ -32,6 +32,18 @@ public class MyHashMap<K, V> {
         this.hashtable = createTable(INITIAL_LENGTH);
     }
 
+    private SimpleEntry<K, V> find(K key){
+        int hash = key.hashCode() & Integer.MAX_VALUE;
+        int index = hash %  hashtable.length;
+        LinkedList<SimpleEntry<K,V>> thisList = hashtable[index];
+        for(SimpleEntry<K,V> entry : thisList){
+            if(entry.getKey().equals(key) == true){
+                return entry;
+            }
+        }
+        return null;
+    }
+
     /**
      * Create a new array of {@link LinkedList}s with a prime length.
      * 
