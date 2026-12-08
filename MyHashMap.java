@@ -44,6 +44,14 @@ public class MyHashMap<K, V> {
         return null;
     }
 
+    public V get(K key){
+        SimpleEntry<K, V> found = find(key);
+        if (found != null){
+            return found.getValue();
+        }
+        return null;
+    }
+
     /**
      * Create a new array of {@link LinkedList}s with a prime length.
      * 
