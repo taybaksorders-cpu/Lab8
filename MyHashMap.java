@@ -10,7 +10,8 @@ import java.util.Set;
  * @author Your Name Here!
  */
 public class MyHashMap<K, V> {
-    /* TODO: add your instance variables here */
+    public LinkedList<SimpleEntry<K, V>>[] hashtable;
+    public int size;
 
     /** The initial length to use for the hashtable. */
     private static final int INITIAL_LENGTH = 11;
@@ -27,7 +28,8 @@ public class MyHashMap<K, V> {
      * Creates a new MyHashMap.
      */
     public MyHashMap() {
-        /* TODO: implement this constructor */
+        this.size = 0;
+        this.hashtable = createTable(INITIAL_LENGTH);
     }
 
     /**
@@ -56,5 +58,26 @@ public class MyHashMap<K, V> {
         return list;
     }
 
-    /* TODO: implement your other methods here */
+    public int size(){
+        int num = 0;
+        for(LinkedList<SimpleEntry<K, V>> list : hashtable){
+            if (list != null){
+                num += 1;
+            } 
+        }
+        return num;
+    }
+
+    public boolean isEmpty(){
+        if(this.size == 0){
+            return true;
+        }
+        return false;
+    }
+
+    public void clear(){
+        for(LinkedList<SimpleEntry<K, V>> list : hashtable){
+            list.clear();
+        }
+    }
 }
