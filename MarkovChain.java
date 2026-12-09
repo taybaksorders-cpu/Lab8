@@ -82,12 +82,12 @@ public class MarkovChain {
      */
     public String generate(String start, int length, Random rand) {
         String newString = start;
-        String current = "";
-        for(int i = 0; i < length; i++){
-            current = newString.substring((newString.length() - this.order), newString.length());
+        String current = newString.substring((newString.length() - this.order), newString.length());
+        for(int i = 0; i < length; i++){ 
             Transitions<Character> curTran = this.transitions.get(current);
             char next = curTran.generateNextState(rand);
             newString += next;
+            current = newString.substring((newString.length() - this.order), newString.length());
         }
 
         return newString;
