@@ -12,7 +12,8 @@ import java.security.SecureRandom;
  * @author Your Name Here!
  */
 public class MarkovChain {
-    /* TODO: add your instance variables here. */
+    MyHashMap<String, Transitions<Character>> transitions;
+    int order;
 
     /**
      * Create a new Markov model with the given order.
@@ -20,7 +21,8 @@ public class MarkovChain {
      * @param order The order of the Markov model.
      */
     public MarkovChain(int order) {
-        /* TODO: implement this constructor */
+        this.order = order;
+        this.transitions = new MyHashMap<String, Transitions<Character>>();
     }
 
     /**
@@ -32,8 +34,17 @@ public class MarkovChain {
     public void train(String input) {
         // make sure the input is the correct length for this model
         assert (input.length() >= this.order);
+        String history;
+        char nextCharacter;
+        for(int i = 0; (i + this.order) < input.length() - 1; i++){
+            history = input.substring(i, i+this.order);
+            nextCharacter = input.charAt(i+this.order);
+            updateCount(history, nextCharacter);
+            
+        }
 
-        /* TODO: implement this method */
+
+        
     }
 
     /**
@@ -47,8 +58,12 @@ public class MarkovChain {
     private void updateCount(String history, char nextCharacter) {
         // make sure the prefix is the correct length for this model
         assert (history.length() == this.order);
-        
-        /* TODO: implement this method */
+        //had to add this because of null pointers! wasnt in lab instructions
+        if(this.transitions.get(history) == null){
+            this.transitions.put(history, new Transitions<Character>());
+        }
+        Transitions<Character> thisTran = this.transitions.get(history);
+        thisTran.addTransition(nextCharacter);
     }
 
     /**
@@ -66,7 +81,17 @@ public class MarkovChain {
      * @return The generated String
      */
     public String generate(String start, int length, Random rand) {
-        /* TODO: implement this method */
+        String newString = start;
+        String current = "";
+        for(int i = 0; i < length; i++){
+            current = newString.substring((newString.length() - this.order), newString.length());
+            Transitions<Character> curTran = this.transitions.get(current);
+            char next = curTran.generateNextState(rand);
+            newString += next;
+        }
+
+        return newString;
+
     }
 
     /**
