@@ -52,6 +52,43 @@ public class MyHashMap<K, V> {
         return null;
     }
 
+    private void insert(SimpleEntry<K, V> entry){
+        K key = entry.getKey();
+        int hash = key.hashCode() & Integer.MAX_VALUE;
+        int index = hash %  hashtable.length; 
+        LinkedList<SimpleEntry<K,V>> thisList = hashtable[index];
+        thisList.add(entry);
+    }
+
+    public V put(K key, V value){
+        if (find(key) != null){
+            SimpleEntry<K,V> found = find(key);
+            V oldVal = found.getValue();
+            found.setValue(value);
+            return oldVal;
+        }
+        else{
+            SimpleEntry<K, V> entry = new SimpleEntry<K, V>(key, value);
+            insert(entry);
+            this.size += 1;
+        }
+        if (this.size > LOAD_FACTOR*hashtable.length){
+            resize();
+        }
+        return null;
+    }
+
+    private void resize(){
+        LinkedList<SimpleEntry<K,V>>[] savedTable = hashtable;
+        hashtable = createTable(hashtable.length * 2);
+        for(int i = 0; i < savedTable.length; i++){
+            for(SimpleEntry<K,V> entry : savedTable[i]){
+                put(entry.getKey(), entry.getValue());
+            }
+        }
+    }
+
+    
     /**
      * Create a new array of {@link LinkedList}s with a prime length.
      * 
