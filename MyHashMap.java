@@ -89,6 +89,25 @@ public class MyHashMap<K, V> {
         }
     }
 
+    private void removeEntry(SimpleEntry<K, V> entry){
+        K key = entry.getKey();
+        int hash = key.hashCode() & Integer.MAX_VALUE;
+        int index = hash %  hashtable.length; 
+        LinkedList<SimpleEntry<K,V>> thisList = hashtable[index];
+        thisList.remove(entry);
+    }
+
+    public V remove(K key){
+        if (find(key) != null){
+            SimpleEntry<K,V> saved = find(key);
+            removeEntry(saved);
+            this.size--;
+            return saved.getValue();
+        }
+        return null;
+    }
+
+    
     
     /**
      * Create a new array of {@link LinkedList}s with a prime length.
