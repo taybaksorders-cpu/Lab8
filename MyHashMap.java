@@ -84,6 +84,7 @@ public class MyHashMap<K, V> {
         for(int i = 0; i < savedTable.length; i++){
             for(SimpleEntry<K,V> entry : savedTable[i]){
                 put(entry.getKey(), entry.getValue());
+                
             }
         }
     }
