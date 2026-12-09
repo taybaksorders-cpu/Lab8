@@ -106,8 +106,31 @@ public class MyHashMap<K, V> {
         }
         return null;
     }
+    public Set<SimpleEntry<K, V>> entrySet(){
+        HashSet<SimpleEntry<K, V>> hashSet = new HashSet<SimpleEntry<K, V>>();
+        for(LinkedList<SimpleEntry<K,V>> list: hashtable){
+            hashSet.addAll(list);
+        }
+        return hashSet;
+    }
+    public boolean containsKey(K key){
+        if(find(key) != null){
+            return true;
+        }
+        return false;
+    }
 
-    
+    public boolean containsValue(V value){
+        for(LinkedList<SimpleEntry<K,V>> list: hashtable){
+            for(SimpleEntry<K,V> entry : list){
+                if(entry.getValue().equals(value)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     
     /**
      * Create a new array of {@link LinkedList}s with a prime length.

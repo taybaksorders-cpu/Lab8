@@ -1,8 +1,11 @@
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import java.lang.reflect.Method;
 import java.util.AbstractMap.SimpleEntry;
+import java.util.Set;
 import org.junit.Test;
 
 public class MyHashMapTest {
@@ -42,5 +45,41 @@ public class MyHashMapTest {
 
         assertNull(map.remove("missing"));
         assertEquals(1, map.size);
+    }
+
+    @Test
+    public void entrySetContainsAllEntriesAndHasCorrectSize() {
+        MyHashMap<String, Integer> map = new MyHashMap<>();
+        map.put("first", 1);
+        map.put("second", 2);
+        map.put("third", 2);
+
+        Set<SimpleEntry<String, Integer>> entries = map.entrySet();
+
+        assertEquals(3, entries.size());
+        assertTrue(entries.contains(new SimpleEntry<>("first", 1)));
+        assertTrue(entries.contains(new SimpleEntry<>("second", 2)));
+        assertTrue(entries.contains(new SimpleEntry<>("third", 2)));
+        assertFalse(entries.contains(new SimpleEntry<>("missing", 3)));
+    }
+
+    @Test
+    public void containsKeyFindsPresentKeysOnly() {
+        MyHashMap<String, Integer> map = new MyHashMap<>();
+        map.put("key", 1);
+
+        assertTrue(map.containsKey("key"));
+        assertFalse(map.containsKey("missing"));
+    }
+
+    @Test
+    public void containsValueFindsPresentValuesOnly() {
+        MyHashMap<String, Integer> map = new MyHashMap<>();
+        map.put("first", 1);
+        map.put("second", 2);
+
+        assertTrue(map.containsValue(1));
+        assertTrue(map.containsValue(2));
+        assertFalse(map.containsValue(3));
     }
 }
